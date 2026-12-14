@@ -16,7 +16,7 @@ img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-section{padding:72px 0}
+main>main>section{padding:72px 0}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 
 /* ===== 3. Buttons ===== */
@@ -130,7 +130,7 @@ footer a:hover{color:#fff}
   .slots{display:none}
 }
 @media(max-width:760px){
-  section{padding:52px 0}
+  main>section{padding:52px 0}
   .burger{display:grid;gap:5px;cursor:pointer;padding:10px}
   .burger i{display:block;width:24px;height:2px;background:var(--plum)}
   .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--border)}
@@ -205,3 +205,6 @@ td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle
 @media(max-width:900px){.detail,.auth,.two{grid-template-columns:1fr}.auth-img{display:none}
 .dash{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;align-items:center}.side .foot-logo{display:none}.side a.i{white-space:nowrap}.side .out{margin:0}}
 }
+/* fixes */
+.menu a.btn { color: #fff; }
+.foot-logo { display: block; }
