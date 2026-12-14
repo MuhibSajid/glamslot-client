@@ -33,9 +33,24 @@ export const TIME_SLOTS = [
 export type AppointmentStatus = "pending" | "confirmed" | "cancelled";
 export type PaymentStatus = "unpaid" | "paid";
 
+export type AppointmentService = {
+  _id: string;
+  serviceName: string;
+  category: string;
+  image: string;
+  duration?: number; // শুধু /mine-এ আসে, admin তালিকায় আসে না
+};
+
+export type AppointmentCustomer = {
+  _id: string;
+  name: string;
+  email: string;
+  image?: string;
+};
+
 export type Appointment = {
   _id: string;
-  serviceId: string | Service; // populate করা থাকলে Service অবজেক্ট আসবে
+  serviceId: string;
   customerId: string;
   appointmentDate: string; // YYYY-MM-DD
   timeSlot: string;
@@ -44,6 +59,13 @@ export type Appointment = {
   paymentStatus: PaymentStatus;
   status: AppointmentStatus;
   createdAt: string;
+  service?: AppointmentService | null; // /mine ও admin তালিকায়; সার্ভিস মুছে গেলে নেই
+  customer?: AppointmentCustomer | null; // শুধু admin তালিকায়
+};
+
+export type SlotInfo = {
+  slot: string;
+  available: boolean;
 };
 
 export type TransactionStatus = "paid" | "failed";
