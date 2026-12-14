@@ -1,23 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { BadgeCheck, CalendarClock, ShieldCheck, Tag } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import ServiceCard from "@/components/service-card";
-import type { Service } from "@/lib/types";
-
-async function getFeatured(): Promise<Service[]> {
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/services?sort=newest`,
-      { cache: "no-store" }
-    );
-    if (!res.ok) return [];
-    const json = await res.json();
-    return (json.data as Service[]).slice(0, 6);
-  } catch {
-    return [];
-  }
-}
+import FeaturedServices, {
+  FeaturedSkeleton,
+} from "@/components/featured-services";
 
 const categories = [
   { name: "Haircut & Styling", text: "Precision cuts, blowouts and updos", img: "haircut" },
@@ -73,9 +61,7 @@ const reviews = [
   },
 ];
 
-export default async function HomePage() {
-  const featured = await getFeatured();
-
+export default function HomePage() {
   return (
     <>
       <Navbar />
@@ -122,17 +108,9 @@ export default async function HomePage() {
               <h2>Featured Salon Services</h2>
               <p>Our newest treatments, with clear prices and durations.</p>
             </div>
-            {featured.length > 0 ? (
-              <div className="grid3">
-                {featured.map((s) => (
-                  <ServiceCard key={s._id} service={s} />
-                ))}
-              </div>
-            ) : (
-              <p className="center" style={{ color: "var(--ink-muted)" }}>
-                No services are available right now. Please check back soon.
-              </p>
-            )}
+            <Suspense fallback={<FeaturedSkeleton />}>
+              <FeaturedServices />
+            </Suspense>
             <div className="center">
               <Link className="btn btn-rose" href="/services">
                 Browse All Services
