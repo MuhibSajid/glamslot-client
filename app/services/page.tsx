@@ -24,7 +24,7 @@ export default function ServicesPage({
       <main>
         <section className="bg-blush">
           <div className="mx-auto max-w-6xl px-4 py-10 text-center">
-            <h1 className="font-[family-name:var(--font-poppins)] text-3xl font-semibold text-plum">
+            <h1 className="font-(family-name:--font-poppins) text-3xl font-semibold text-plum">
               Our Services
             </h1>
             <p className="mt-2 text-sm text-plum/70">
