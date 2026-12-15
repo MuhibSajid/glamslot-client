@@ -80,3 +80,19 @@ export type Transaction = {
   status: TransactionStatus;
   createdAt: string; // updatedAt নেই
 };
+
+export type UserRow = {
+  _id: string;
+  name: string;
+  email: string;
+  image?: string;
+  isBlocked: boolean;
+  createdAt?: string;
+};
+
+export type TransactionRow = Transaction & {
+  appointmentDate?: string;
+  timeSlot?: string;
+  service?: { serviceName: string; image: string } | null;
+  customer?: { name: string; email: string } | null;
+};
