@@ -14,7 +14,8 @@ import { authClient } from '@/lib/auth-client'
 import { uploadImage } from '@/lib/upload'
 import { cn } from '@/lib/utils'
 
-const dashboardPathFor = (role?: string | null) => (role === 'admin' ? '/dashboard/admin' : '/dashboard/customer')
+// Public sign-up always creates a customer, so they land on the customer dashboard.
+const AFTER_SIGNUP_PATH = '/dashboard'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -99,14 +100,14 @@ export function SignUpForm() {
       }
     }
     toast.success('Account created!', { description: `Welcome to GlamSlot, ${name.trim().split(' ')[0]}.` })
-    router.push(dashboardPathFor())
+    router.push(AFTER_SIGNUP_PATH)
     router.refresh()
   }
 
   const handleGoogle = async () => {
     const { error } = await authClient.signIn.social({
       provider: 'google',
-      callbackURL: `${window.location.origin}${dashboardPathFor()}`,
+      callbackURL: `${window.location.origin}${AFTER_SIGNUP_PATH}`,
     })
     if (error) toast.error(error.message || 'Google sign-up is not available yet')
   }

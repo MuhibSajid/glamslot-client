@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 import { FieldError, GoogleButton, OrDivider } from '@/components/auth/auth-shell'
 import { authClient } from '@/lib/auth-client'
 
-const dashboardPathFor = (role?: string | null) => (role === 'admin' ? '/dashboard/admin' : '/dashboard/customer')
+const dashboardPathFor = (role?: string | null) => (role === 'admin' ? '/admin' : '/dashboard')
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -54,7 +54,7 @@ export function SignInForm() {
   const handleGoogle = async () => {
     const { error } = await authClient.signIn.social({
       provider: 'google',
-      callbackURL: `${window.location.origin}/dashboard/customer`,
+      callbackURL: `${window.location.origin}/dashboard`,
     })
     if (error) toast.error(error.message || 'Google sign-in is not available yet')
   }
@@ -80,16 +80,7 @@ export function SignInForm() {
           <FieldError id="signin-email-error" message={errors.email} />
         </div>
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="signin-password">Password</Label>
-            <button
-              type="button"
-              onClick={() => toast.info('Password reset link sent (demo)')}
-              className="text-sm font-medium text-primary hover:text-accent"
-            >
-              Forgot password?
-            </button>
-          </div>
+          <Label htmlFor="signin-password">Password</Label>
           <div className="relative">
             <Input
               id="signin-password"
