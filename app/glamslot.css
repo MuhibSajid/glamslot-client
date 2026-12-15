@@ -208,3 +208,36 @@ td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle
 /* fixes */
 .menu a.btn { color: #fff; }
 .foot-logo { display: block; }
+
+/* ===== Add at the END of app/glamslot.css ===== */
+
+/* 1) Rounded logo corners (same look as the footer logo) */
+.logo img{border-radius:10px}
+
+/* 2) User dropdown in the navbar */
+.user{position:relative;margin-left:8px}
+.user-btn{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border:1px solid var(--border);border-radius:999px;background:#fff;cursor:pointer;font:500 14px Inter,system-ui,sans-serif;color:var(--text)}
+.user-btn:hover{background:var(--blush)}
+.av-sm{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--blush);color:var(--plum);display:grid;place-items:center;font:600 13px Poppins,sans-serif}
+.user-name{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{width:14px;height:14px;transition:transform .2s}
+.user-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.user-dd{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(74,25,66,.18);padding:8px;z-index:60;display:grid;gap:2px}
+.ud-head{display:grid;gap:2px;padding:10px 12px 12px;margin-bottom:6px;border-bottom:1px solid var(--border)}
+.ud-head b{font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.ud-head small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.ud-role{justify-self:start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--blush);color:var(--plum);font-size:11px;font-weight:600}
+.menu .user-dd a,.user-dd .ud-out{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:var(--text);cursor:pointer}
+.menu .user-dd a:hover,.user-dd .ud-out:hover{background:var(--blush);color:var(--plum)}
+.user-dd .ud-out{color:#991b1b}
+.user-dd .ud-out:hover{background:#fee2e2;color:#991b1b}
+@media(max-width:760px){
+  .user{margin:6px 0 0}
+  .user-btn{width:100%}
+  .user-dd{position:static;width:100%;margin-top:8px;box-shadow:none}
+}
+
+/* Navbar dropdown text colors (fixed values, so they never get overridden) */
+.user-dd .ud-head b{color:#2d1b2e}
+.user-dd .ud-head small{color:#6b5468;opacity:1}
+.user-dd .ud-role{background:#f7e1e7;color:#4a1942}

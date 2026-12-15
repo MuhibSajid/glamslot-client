@@ -3,21 +3,51 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { clearToken } from "@/lib/api";
 import { signOut, useSession, type AppUser } from "@/lib/auth-client";
+
+const initialsOf = (name = "") =>
+  name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("") || "U";
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { data, isPending } = useSession();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // mobile menu
+  const [ddOpen, setDdOpen] = useState(false); // user dropdown
+  const ddRef = useRef<HTMLDivElement>(null);
 
   const user = data?.user as unknown as AppUser | undefined;
-  const dashboardHref = user?.role === "admin" ? "/admin" : "/dashboard";
-  const close = () => setOpen(false);
+  const isAdmin = user?.role === "admin";
+  const dashboardHref = isAdmin ? "/admin" : "/dashboard";
+  const profileHref = isAdmin ? "/admin/profile" : "/dashboard/profile";
+  const close = () => {
+    setOpen(false);
+    setDdOpen(false);
+  };
   const cls = (href: string) => (pathname === href ? "active" : "");
+
+  // close the dropdown on outside click, Escape, or page change
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (ddRef.current && !ddRef.current.contains(e.target as Node)) setDdOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDdOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+    
 
   async function handleSignOut() {
     close();
@@ -32,13 +62,7 @@ export default function Navbar() {
     <header className="nav">
       <div className="wrap">
         <Link className="logo" href="/" onClick={close}>
-          <Image
-            src="/images/logo.jpg"
-            alt="GlamSlot"
-            width={124}
-            height={46}
-            priority
-          />
+          <Image src="/images/logo.jpg" alt="GlamSlot" width={124} height={46} priority />
         </Link>
 
         <label className="burger" htmlFor="nav-toggle" aria-label="Open menu">
@@ -67,11 +91,7 @@ export default function Navbar() {
               <Link className="signin" href="/signin" onClick={close}>
                 Sign In
               </Link>
-              <Link
-                className="btn btn-plum btn-sm"
-                href="/signup"
-                onClick={close}
-              >
+              <Link className="btn btn-plum btn-sm" href="/signup" onClick={close}>
                 Sign Up
               </Link>
             </>
@@ -86,13 +106,46 @@ export default function Navbar() {
               >
                 Dashboard
               </Link>
-              <button
-                type="button"
-                className="btn btn-plum btn-sm"
-                onClick={handleSignOut}
-              >
-                Logout
-              </button>
+
+              <div className="user" ref={ddRef}>
+                <button
+                  type="button"
+                  className="user-btn"
+                  aria-haspopup="menu"
+                  aria-expanded={ddOpen}
+                  onClick={() => setDdOpen((v) => !v)}
+                >
+                  {user.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="av-sm" src={user.image} alt="" />
+                  ) : (
+                    <span className="av-sm">{initialsOf(user.name)}</span>
+                  )}
+                  <span className="user-name">{user.name}</span>
+                  <svg className="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+
+                {ddOpen && (
+                  <div className="user-dd" role="menu">
+                    <div className="ud-head">
+                      <b>{user.name}</b>
+                      <small>{user.email}</small>
+                      <span className="ud-role">{isAdmin ? "Admin" : "Customer"}</span>
+                    </div>
+                    <Link href={dashboardHref} role="menuitem" onClick={close}>
+                      Dashboard
+                    </Link>
+                    <Link href={profileHref} role="menuitem" onClick={close}>
+                      My Profile
+                    </Link>
+                    <button type="button" role="menuitem" className="ud-out" onClick={handleSignOut}>
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
             </>
           )}
         </nav>
