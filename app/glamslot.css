@@ -241,3 +241,13 @@ td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle
 .user-dd .ud-head b{color:#2d1b2e}
 .user-dd .ud-head small{color:#6b5468;opacity:1}
 .user-dd .ud-role{background:#f7e1e7;color:#4a1942}
+
+/* Section spacing: works whatever tag the section uses */
+:has(> .wrap > .head) {
+  padding-block: 72px !important;
+}
+@media (max-width: 760px) {
+  :has(> .wrap > .head) {
+    padding-block: 52px !important;
+  }
+}
