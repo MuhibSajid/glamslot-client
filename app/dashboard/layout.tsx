@@ -1,3 +1,5 @@
+import { DashboardShell } from '@/components/dashboard-shell'
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <DashboardShell>{children}</DashboardShell>
 }
