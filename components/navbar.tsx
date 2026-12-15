@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { clearToken } from "@/lib/api";
 import { signOut, useSession, type AppUser } from "@/lib/auth-client";
@@ -16,7 +16,7 @@ const initialsOf = (name = "") =>
     .map((p) => p[0]?.toUpperCase())
     .join("") || "U";
 
-export default function Navbar() {
+function NavbarContent() {
   const pathname = usePathname();
   const router = useRouter();
   const { data, isPending } = useSession();
@@ -47,7 +47,6 @@ export default function Navbar() {
       document.removeEventListener("keydown", onKey);
     };
   }, []);
-    
 
   async function handleSignOut() {
     close();
@@ -151,5 +150,25 @@ export default function Navbar() {
         </nav>
       </div>
     </header>
+  );
+}
+
+// Suspense is required: usePathname() is runtime data (Cache Components).
+// The fallback renders the same header + logo, so there is no layout jump.
+export default function Navbar() {
+  return (
+    <Suspense
+      fallback={
+        <header className="nav">
+          <div className="wrap">
+            <Link className="logo" href="/">
+              <Image src="/images/logo.jpg" alt="GlamSlot" width={124} height={46} priority />
+            </Link>
+          </div>
+        </header>
+      }
+    >
+      <NavbarContent />
+    </Suspense>
   );
 }
