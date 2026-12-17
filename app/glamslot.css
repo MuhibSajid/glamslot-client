@@ -225,7 +225,7 @@ td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle
 .user-dd{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(74,25,66,.18);padding:8px;z-index:60;display:grid;gap:2px}
 .ud-head{display:grid;gap:2px;padding:10px 12px 12px;margin-bottom:6px;border-bottom:1px solid var(--border)}
 .ud-head b{font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis}
-.ud-head small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.ud-head small{color:var(--ink-muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .ud-role{justify-self:start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--blush);color:var(--plum);font-size:11px;font-weight:600}
 .menu .user-dd a,.user-dd .ud-out{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:0;background:none;font:500 14px Inter,system-ui,sans-serif;color:var(--text);cursor:pointer}
 .menu .user-dd a:hover,.user-dd .ud-out:hover{background:var(--blush);color:var(--plum)}
@@ -237,11 +237,6 @@ td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle
   .user-dd{position:static;width:100%;margin-top:8px;box-shadow:none}
 }
 
-/* Navbar dropdown text colors (fixed values, so they never get overridden) */
-.user-dd .ud-head b{color:#2d1b2e}
-.user-dd .ud-head small{color:#6b5468;opacity:1}
-.user-dd .ud-role{background:#f7e1e7;color:#4a1942}
-
 /* Section spacing: works whatever tag the section uses */
 :has(> .wrap > .head) {
   padding-block: 72px !important;
@@ -251,3 +246,39 @@ td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle
     padding-block: 52px !important;
   }
 }
+
+/* ===== Theme toggle button ===== */
+.theme-toggle{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--plum);cursor:pointer}
+.theme-toggle:hover{background:var(--blush)}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .icon-sun{display:none}
+html.dark .theme-toggle{color:#f3d3dc}
+html.dark .theme-toggle .icon-sun{display:block}
+html.dark .theme-toggle .icon-moon{display:none}
+.menu .theme-toggle{margin-left:8px}
+@media(max-width:760px){.menu .theme-toggle{margin:8px 0 0;align-self:flex-start}}
+
+/* ===== Dark mode ===== */
+html.dark{--bg:#1a0f1c;--text:#f5e9ee;--ink-muted:#c3adbb;--shadow:0 2px 10px rgba(0,0,0,.45)}
+
+/* surfaces that were white */
+html.dark .nav{background:rgba(26,15,28,.92)}
+html.dark :is(.card,.feat,.quote,.box,.panel,.stat,.slots,.user-btn,.user-dd,.field,.toolbar input,.toolbar select,.btn-g){background:#251528}
+html.dark .cats{background:#1f1222}
+html.dark :is(footer,.slim){background:#120a14}
+@media(max-width:760px){html.dark .menu{background:#251528}}
+
+/* plum text -> light rose */
+html.dark :is(.head h2,.price,.say>h3,.box h2,.box h3,.badge,.av,.av-sm,.ud-role,.crumb a,.facts b,.stat b,.panel>h2,.auth-form h1,.top h1,.menu a:hover,.menu a.active,.menu .user-dd a:hover){color:#f3d3dc}
+
+/* blush backgrounds -> dark tint */
+html.dark :is(.menu a.active,.badge,.av,.av-sm,.ud-role,.slot-grid .off,.times .off,.bars i){background:#3a2340}
+html.dark .bars i.hi{background:#e3a1b1}
+html.dark :is(.user-btn:hover,.theme-toggle:hover,.menu .user-dd a:hover){background:#3a2340}
+
+/* buttons, menu icon, logout item */
+html.dark .btn-plum,html.dark .act .p{background:#7b2f6f;border-color:#7b2f6f;color:#fff}
+html.dark .btn-plum:hover{background:#8d3a80}
+html.dark .burger i{background:#f3d3dc}
+html.dark .user-dd .ud-out{color:#f08a8a}
+html.dark .user-dd .ud-out:hover{background:#4a2327;color:#f08a8a}

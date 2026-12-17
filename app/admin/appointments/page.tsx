@@ -116,7 +116,7 @@ export default function AdminAppointmentsPage() {
             className={cn(
               "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
               filter === f.value
-                ? "border-plum bg-plum text-white"
+                ? "border-primary bg-primary text-primary-foreground"
                 : "bg-background text-plum hover:border-rose"
             )}
           >

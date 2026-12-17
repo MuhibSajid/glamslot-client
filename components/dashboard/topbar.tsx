@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { CalendarCheck, ChevronDown, Globe, LogOut, Menu, PanelLeftClose, PanelLeftOpen, UserRound } from 'lucide-react'
 import { toast } from 'sonner'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
@@ -56,6 +57,8 @@ export function Topbar({ title, user, collapsed, onToggleCollapse, onOpenMobile,
 
       <h1 className="min-w-0 flex-1 truncate font-heading text-lg font-semibold text-foreground sm:text-xl">{title}</h1>
 
+      <ThemeToggle />
+
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -81,17 +84,15 @@ export function Topbar({ title, user, collapsed, onToggleCollapse, onOpenMobile,
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
+            <DropdownMenuItem onClick={() => router.push(`${base}/profile`)}>
+              <UserRound aria-hidden="true" />
+              My Profile
+            </DropdownMenuItem>
             {user.role === 'customer' && (
-              <>
-                <DropdownMenuItem onClick={() => router.push(`${base}/profile`)}>
-                  <UserRound aria-hidden="true" />
-                  My Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push(`${base}/appointments`)}>
-                  <CalendarCheck aria-hidden="true" />
-                  My Appointments
-                </DropdownMenuItem>
-              </>
+              <DropdownMenuItem onClick={() => router.push(`${base}/appointments`)}>
+                <CalendarCheck aria-hidden="true" />
+                My Appointments
+              </DropdownMenuItem>
             )}
             <DropdownMenuItem onClick={() => router.push('/')}>
               <Globe aria-hidden="true" />

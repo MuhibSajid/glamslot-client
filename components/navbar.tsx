@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { clearToken } from "@/lib/api";
 import { signOut, useSession, type AppUser } from "@/lib/auth-client";
 
@@ -34,7 +35,7 @@ function NavbarContent() {
   };
   const cls = (href: string) => (pathname === href ? "active" : "");
 
-  // close the dropdown on outside click, Escape, or page change
+  // close the dropdown on outside click or Escape
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (ddRef.current && !ddRef.current.contains(e.target as Node)) setDdOpen(false);
@@ -147,6 +148,8 @@ function NavbarContent() {
               </div>
             </>
           )}
+
+          <ThemeToggle />
         </nav>
       </div>
     </header>
